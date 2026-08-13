@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
 
 @theme {
   --color-deep-black-blue: #05051a;
@@ -13,4 +14,84 @@
   --color-grayish-lavender: #a8aed0;
   --color-translucent-dark-blue: #0b1030;
   --color-translucent-purple: #6c4dff;
+
+  --font-poppins: "Poppins", sans-serif;
+}
+
+@layer components {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  span,
+  label,
+  a,
+  li {
+    @apply text-white;
+  }
+}
+
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.border-gradient1 {
+  border-radius: 1rem;
+  border: 0.05rem solid transparent;
+
+  background:
+    linear-gradient(#0f172a, #0f172a) padding-box,
+    linear-gradient(
+        var(--angle),
+        rgba(88, 101, 255, 1) 67%,
+        rgba(108, 77, 255, 1) 100%
+      )
+      border-box;
+
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.3),
+    /* Sombra de profundidad */ 0 0 50px 5px rgba(88, 101, 255, 0.35),
+    /* Resplandor suave envolvente */ 0 0 15px 0px rgba(88, 101, 255, 0.5); /* Toque de intensidad junto al borde */
+
+  animation: 3s move linear infinite;
+}
+
+@keyframes move {
+  from {
+    --angle: 0deg;
+  }
+  to {
+    --angle: 360deg;
+  }
+}
+
+@property --porcent {
+  syntax: "<percentage>";
+  initial-value: 0%;
+  inherits: false;
+}
+
+.line {
+  position: relative;
+}
+
+.line::after {
+  content: "";
+  position: absolute;
+  width: var(--porcent);
+  height: 0.2rem;
+  bottom: -0.2rem;
+  left: 0;
+  background-color: var(--color-translucent-purple);
+
+  transition: --porcent 0.3s ease-out;
+}
+
+.line:hover::after {
+  --porcent: 100%;
 }
