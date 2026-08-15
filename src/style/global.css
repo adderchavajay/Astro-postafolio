@@ -34,6 +34,7 @@
   }
 
   section {
+    @apply p-12;
     .row {
       @apply w-[90%] mx-auto;
     }
@@ -136,8 +137,8 @@
 .backgroundGradient {
   background: linear-gradient(
     268deg,
-    rgba(0, 229, 255, 1) 0%,
-    rgba(71, 143, 255, 1) 19%,
+    rgba(71, 143, 255, 1) 0%,
+    rgba(135, 66, 255, 1) 65%,
     rgba(139, 61, 255, 1) 100%
   );
 }
