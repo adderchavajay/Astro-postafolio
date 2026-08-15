@@ -1,6 +1,10 @@
 @import "tailwindcss";
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
 
+:root {
+  font-size: 1vw;
+}
+
 @theme {
   --color-deep-black-blue: #05051a;
   --color-navy-blue: #080b2a;
@@ -34,7 +38,7 @@
   }
 
   section {
-    @apply p-12;
+    @apply pt-12 pb-12;
     .row {
       @apply w-[90%] mx-auto;
     }
