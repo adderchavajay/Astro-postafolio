@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="a" data-name="Capa 2" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 597.74 427.83">
+  <defs>
+    <style>
+      .e {
+        fill: url(#c);
+      }
+
+      .f {
+        fill: url(#d);
+      }
+
+      .g {
+        fill: url(#b);
+      }
+    </style>
+    <linearGradient id="b" data-name="Degradado sin nombre 44" x1="105.23" y1="377.29" x2="105.23" y2="94.08" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#010841"/>
+      <stop offset=".07" stop-color="#1b1065"/>
+      <stop offset=".15" stop-color="#351889"/>
+      <stop offset=".24" stop-color="#4c20a8"/>
+      <stop offset=".34" stop-color="#5e25c2"/>
+      <stop offset=".44" stop-color="#6c2ad5"/>
+      <stop offset=".57" stop-color="#762de3"/>
+      <stop offset=".72" stop-color="#7c2feb"/>
+      <stop offset="1" stop-color="#7e30ee"/>
+    </linearGradient>
+    <linearGradient id="c" data-name="Degradado sin nombre 58" x1="391.04" y1="214.85" x2="224.23" y2="214.85" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2f99ed"/>
+      <stop offset=".22" stop-color="#378fed"/>
+      <stop offset=".6" stop-color="#4e74ee"/>
+      <stop offset="1" stop-color="#6c52ef"/>
+    </linearGradient>
+    <linearGradient id="d" data-name="Degradado sin nombre 99" x1="392.23" y1="348.77" x2="520.55" y2="126.52" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0e307d"/>
+      <stop offset=".05" stop-color="#12418e"/>
+      <stop offset=".14" stop-color="#195fad"/>
+      <stop offset=".25" stop-color="#1e78c6"/>
+      <stop offset=".37" stop-color="#238bd9"/>
+      <stop offset=".5" stop-color="#2698e6"/>
+      <stop offset=".68" stop-color="#28a0ee"/>
+      <stop offset="1" stop-color="#29a3f1"/>
+    </linearGradient>
+  </defs>
+  <path class="g" d="M198.66,147.1l-84.37,66.16s-24.29,16.89,0,36.6,79.57,61.41,84.37,74.6,2.56,36.6-10.23,46.45-35.79,7.04-43.46,0-109.93-95.72-109.93-95.72c0,0-57.52-36.6,0-83.05,57.52-46.45,99.39-84.28,109.93-92.9s64.23-13.9,53.69,47.86Z"/>
+  <path class="e" d="M331.6,19l-107.37,366.86s8.63,45.92,53.69,26.39L391.04,37.48s-23.01-40.12-59.44-18.48Z"/>
+  <path class="f" d="M399.05,312.37l85.14-64.95s24.48-16.54.43-36.6c-24.05-20.05-78.84-62.54-83.48-75.8-4.64-13.26-2.12-36.63,10.77-46.3,12.9-9.67,35.87-6.53,43.46.62,7.59,7.15,108.79,97.28,108.79,97.28,0,0,57.09,37.42-.98,83.04-58.06,45.63-100.37,82.85-111.02,91.32-10.65,8.47-64.39,12.98-53.12-48.62Z"/>
+</svg>

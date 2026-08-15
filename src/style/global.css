@@ -32,6 +32,12 @@
   li {
     @apply text-white;
   }
+
+  section {
+    .row {
+      @apply w-[90%] mx-auto;
+    }
+  }
 }
 
 @property --angle {
@@ -94,4 +100,44 @@
 
 .line:hover::after {
   --porcent: 100%;
+}
+
+.textGradient {
+  display: inline-block;
+
+  background-image: linear-gradient(
+    90deg,
+    #8b3dff 0%,
+    #4169ff 50%,
+    #00d4ff 100%
+  );
+
+  background-size: 200% 100%;
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+
+  animation: gradientMove 3s ease-in-out infinite alternate;
+}
+
+@keyframes gradientMove {
+  from {
+    background-position: 0% 50%;
+  }
+
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+.backgroundGradient {
+  background: linear-gradient(
+    268deg,
+    rgba(0, 229, 255, 1) 0%,
+    rgba(71, 143, 255, 1) 19%,
+    rgba(139, 61, 255, 1) 100%
+  );
 }
