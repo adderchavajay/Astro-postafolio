@@ -63,11 +63,6 @@
       )
       border-box;
 
-  box-shadow:
-    0 10px 25px rgba(0, 0, 0, 0.3),
-    /* Sombra de profundidad */ 0 0 50px 5px rgba(88, 101, 255, 0.35),
-    /* Resplandor suave envolvente */ 0 0 15px 0px rgba(88, 101, 255, 0.5); /* Toque de intensidad junto al borde */
-
   animation: 3s move linear infinite;
 }
 
@@ -230,6 +225,14 @@
   );
 }
 
+.bg-gradient2 {
+  background: linear-gradient(
+    90deg,
+    #13133d 25%,
+    var(--color-translucent-dark-blue) 84%
+  );
+}
+
 .textShadow {
   text-shadow: -2px 0px 10px var(--color-electric-purple);
 }
@@ -245,4 +248,75 @@
         var(--color-translucent-dark-blue) 100%
       )
       border-box;
+}
+
+.br-gradient-box {
+  border: 1px solid transparent;
+
+  background:
+    linear-gradient(
+        90deg,
+        #13133d -100%,
+        var(--color-translucent-dark-blue) 100%
+      )
+      padding-box,
+    linear-gradient(
+        153deg,
+        var(--color-electric-blue) 18%,
+        var(--color-translucent-dark-blue) 108%
+      )
+      border-box;
+}
+
+.underlineCustom {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    background: #4169ff;
+    background: radial-gradient(
+      circle,
+      rgba(65, 105, 255, 1) 0%,
+      rgba(11, 16, 48, 1) 100%
+    );
+    width: 100%;
+    height: 0.15rem;
+    bottom: -0.8rem;
+    left: 0rem;
+    border-radius: 100%;
+  }
+}
+
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.br-gradient-box-tecnologies {
+  border: 1px solid transparent;
+
+  background:
+    linear-gradient(
+        90deg,
+        #13133d -100%,
+        var(--color-translucent-dark-blue) 100%
+      )
+      padding-box,
+    linear-gradient(
+        var(--angle),
+        var(--color-electric-blue) 18%,
+        var(--color-translucent-dark-blue) 108%
+      )
+      border-box;
+  animation: 3s move linear infinite;
+}
+
+@keyframes move {
+  from {
+    --angle: 0deg;
+  }
+  to {
+    --angle: 360deg;
+  }
 }
