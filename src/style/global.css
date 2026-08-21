@@ -320,3 +320,10 @@
     --angle: 360deg;
   }
 }
+
+spline-viewer {
+  width: 150%;
+  height: 150%;
+  transform: translateX(-9rem) translateY(-7rem);
+  /* transform: translateY(-7rem); */
+}
