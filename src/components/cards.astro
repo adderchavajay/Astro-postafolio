@@ -1,0 +1,30 @@
+---
+interface Props {
+    proyect: {
+        title: string
+        paragraph: string
+        skill1?: string
+        skill2?: string
+        skill3?: string
+        image: string
+    }
+}
+
+const { proyect } = Astro.props
+---
+
+
+<div class="br-gradient-box p-4 rounded-3xl">
+    <div>
+        <img src={proyect.image} alt="proyecto1" class="h-64 w-full object-fill">
+    </div>
+    <div>
+        <h3 class="font-semibold">{proyect.title}</h3>
+        <p class="text-[0.8rem] text-grayish-lavender">{proyect.paragraph}</p>
+        <div class="flex gap-2.5 mt-3">
+            <span class="bg-gradient2 border border-luminous-blue/60 rounded-full py-0.5 px-4 text-[0.7rem] font-semibold">{proyect.skill1}</span>
+            <span class="border border-grayish-lavender rounded-full py-0.5 px-4 text-[0.7rem] font-semibold">{proyect.skill2}</span>
+            <span class="border border-grayish-lavender rounded-full py-0.5 px-4 text-[0.7rem] font-semibold">{proyect.skill3}</span>
+        </div>
+    </div>
+</div>
