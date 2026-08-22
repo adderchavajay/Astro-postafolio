@@ -349,3 +349,9 @@ spline-viewer {
     border-radius: 100%;
   }
 }
+
+
+.bg-button{
+  background: #C43CFF;
+background: linear-gradient(55deg,rgba(196, 60, 255, 1) 54%, rgba(65, 105, 255, 1) 100%);
+}
