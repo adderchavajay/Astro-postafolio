@@ -1,7 +1,8 @@
 <div class="row">
-    <form action="" method="post" class="flex flex-col gap-4 max-w-[] ">
-        <input type="text" placeholder="nombre" class="placeholder:text-white focus:outline-0 rounded-2xl text-white border border-white py-4 px-8 w-full">
-        <input type="text" placeholder="correo" class="placeholder:text-white border border-white py-4 px-8 w-full">
-        <textarea name="" id="" placeholder="envia un mensaje" class="placeholder:text-white border border-white py-4 px-8 w-full"></textarea>
+    <form class="flex flex-col gap-4 max-w-[40rem] mx-auto" action="https://formspree.io/f/mqpzowba" method="POST">
+        <input name="name" type="text" placeholder="nombre" class="placeholder:text-white focus:outline-0 rounded-full text-white border border-white py-4 px-8 w-full">
+        <input name="email" type="email" placeholder="correo" class="placeholder:text-white focus:outline-0 text-white border rounded-full border-white py-4 px-8 w-full">
+        <textarea name="message" placeholder="envia un mensaje" class="h-72 placeholder:text-white focus:outline-0 text-white border rounded-3xl border-white py-4 px-8 w-full"></textarea>
+        <button type="submit" class=" flex items-center justify-center gap-1 py-5 px-12 border rounded-3xl backgroundGradient font-semibold text-white">Send</button>
     </form>
 </div>

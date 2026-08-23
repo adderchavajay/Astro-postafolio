@@ -23,7 +23,6 @@
 }
 
 @layer components {
-
   h1,
   h2,
   h3,
@@ -47,6 +46,7 @@
   }
 }
 
+/* -------------------- */
 @property --angle {
   syntax: "<angle>";
   initial-value: 0deg;
@@ -58,9 +58,12 @@
 
   background:
     linear-gradient(#0f172a, #0f172a) padding-box,
-    linear-gradient(var(--angle),
-      rgba(88, 101, 255, 1) 67%,
-      rgba(108, 77, 255, 1) 100%) border-box;
+    linear-gradient(
+        var(--angle),
+        rgba(88, 101, 255, 1) 67%,
+        rgba(108, 77, 255, 1) 100%
+      )
+      border-box;
 
   animation: 3s move linear infinite;
 }
@@ -104,10 +107,12 @@
 .textGradient {
   display: inline-block;
 
-  background-image: linear-gradient(90deg,
-      #8b3dff 0%,
-      #4169ff 50%,
-      #00d4ff 100%);
+  background-image: linear-gradient(
+    90deg,
+    #8b3dff 0%,
+    #4169ff 50%,
+    #00d4ff 100%
+  );
 
   background-size: 200% 100%;
 
@@ -131,10 +136,22 @@
 }
 
 .backgroundGradient {
-  background: linear-gradient(268deg,
+  background: linear-gradient(
+    268deg,
+    rgba(71, 143, 255, 1) 0%,
+    rgba(135, 66, 255, 1) 65%,
+    rgba(139, 61, 255, 1) 100%
+  );
+
+  animation: 3s move linear infinite;
+  &:hover {
+    background: linear-gradient(
+      var(--angle),
       rgba(71, 143, 255, 1) 0%,
       rgba(135, 66, 255, 1) 65%,
-      rgba(139, 61, 255, 1) 100%);
+      rgba(139, 61, 255, 1) 100%
+    );
+  }
 }
 
 .image-3d:hover {
@@ -181,11 +198,13 @@
   filter: blur(3px);
   background:
     linear-gradient(#0f172a, #0f172a) padding-box,
-    linear-gradient(80deg,
-      rgba(108, 77, 255, 1) 20%,
-      rgba(182, 47, 222, 1) 50%,
-      /* rgba(0, 212, 255, 1) 50%, */
-      rgb(27, 17, 78) 70%) border-box;
+    linear-gradient(
+        80deg,
+        rgba(108, 77, 255, 1) 20%,
+        rgba(182, 47, 222, 1) 50%,
+        /* rgba(0, 212, 255, 1) 50%, */ rgb(27, 17, 78) 70%
+      )
+      border-box;
 }
 
 .image-container::after {
@@ -202,26 +221,32 @@
   filter: blur(4px);
   background:
     linear-gradient(#0f172a, #0f172a) padding-box,
-    linear-gradient(80deg,
-      rgb(59, 39, 160) 20%,
-      rgb(142, 35, 175) 50%,
-      /* rgba(0, 212, 255, 1) 50%, */
-      rgb(27, 17, 78) 70%) border-box;
+    linear-gradient(
+        80deg,
+        rgb(59, 39, 160) 20%,
+        rgb(142, 35, 175) 50%,
+        /* rgba(0, 212, 255, 1) 50%, */ rgb(27, 17, 78) 70%
+      )
+      border-box;
 }
 
 .bg-gradient {
   background: #05051a;
-  background: linear-gradient(-54deg,
-      rgba(5, 5, 26, 1) 25%,
-      rgba(8, 11, 42, 1) 84%,
-      rgba(25, 25, 84, 1) 93%,
-      rgba(46, 46, 105, 1) 100%);
+  background: linear-gradient(
+    -54deg,
+    rgba(5, 5, 26, 1) 25%,
+    rgba(8, 11, 42, 1) 84%,
+    rgba(25, 25, 84, 1) 93%,
+    rgba(46, 46, 105, 1) 100%
+  );
 }
 
 .bg-gradient2 {
-  background: linear-gradient(90deg,
-      #13133d 25%,
-      var(--color-translucent-dark-blue) 84%);
+  background: linear-gradient(
+    90deg,
+    #13133d 25%,
+    var(--color-translucent-dark-blue) 84%
+  );
 }
 
 .textShadow {
@@ -233,21 +258,30 @@
 
   background:
     linear-gradient(#0f172a, #0f172a) padding-box,
-    linear-gradient(160deg,
-      var(--color-electric-purple) 0%,
-      var(--color-translucent-dark-blue) 100%) border-box;
+    linear-gradient(
+        160deg,
+        var(--color-electric-purple) 0%,
+        var(--color-translucent-dark-blue) 100%
+      )
+      border-box;
 }
 
 .br-gradient-box {
   border: 1px solid transparent;
 
   background:
-    linear-gradient(90deg,
-      #13133d -100%,
-      var(--color-translucent-dark-blue) 100%) padding-box,
-    linear-gradient(153deg,
-      var(--color-electric-blue) 18%,
-      var(--color-translucent-dark-blue) 108%) border-box;
+    linear-gradient(
+        90deg,
+        #13133d -100%,
+        var(--color-translucent-dark-blue) 100%
+      )
+      padding-box,
+    linear-gradient(
+        153deg,
+        var(--color-electric-blue) 18%,
+        var(--color-translucent-dark-blue) 108%
+      )
+      border-box;
 }
 
 .underlineCustom {
@@ -257,9 +291,11 @@
     content: "";
     position: absolute;
     background: #4169ff;
-    background: radial-gradient(circle,
-        rgba(65, 105, 255, 1) 0%,
-        rgba(11, 16, 48, 1) 100%);
+    background: radial-gradient(
+      circle,
+      rgba(65, 105, 255, 1) 0%,
+      rgba(11, 16, 48, 1) 100%
+    );
     width: 100%;
     height: 0.15rem;
     bottom: -0.8rem;
@@ -278,12 +314,18 @@
   border: 1px solid transparent;
 
   background:
-    linear-gradient(90deg,
-      #13133d -100%,
-      var(--color-translucent-dark-blue) 100%) padding-box,
-    linear-gradient(var(--angle),
-      var(--color-electric-blue) 18%,
-      var(--color-translucent-dark-blue) 108%) border-box;
+    linear-gradient(
+        90deg,
+        #13133d -100%,
+        var(--color-translucent-dark-blue) 100%
+      )
+      padding-box,
+    linear-gradient(
+        var(--angle),
+        var(--color-electric-blue) 18%,
+        var(--color-translucent-dark-blue) 108%
+      )
+      border-box;
   animation: 3s move linear infinite;
 }
 
@@ -315,9 +357,11 @@ spline-viewer {
     content: "";
     position: absolute;
     background: var(--color-neon-magenta);
-    background: radial-gradient(circle,
-        var(--color-neon-magenta) 0%,
-        var(--color-deep-black-blue) 100%);
+    background: radial-gradient(
+      circle,
+      var(--color-neon-magenta) 0%,
+      var(--color-deep-black-blue) 100%
+    );
     width: 100%;
     height: 0.15rem;
     bottom: -0.8rem;
@@ -326,18 +370,28 @@ spline-viewer {
   }
 }
 
-
 .bg-button {
-  background: #C43CFF;
-  background: linear-gradient(55deg, rgba(196, 60, 255, 1) 54%, rgba(65, 105, 255, 1) 100%);
+  background: #c43cff;
+  background: linear-gradient(
+    55deg,
+    rgba(196, 60, 255, 1) 54%,
+    rgba(65, 105, 255, 1) 100%
+  );
+  animation: 3s move linear infinite;
+  &:hover {
+    background: linear-gradient(
+      var(--angle),
+      rgba(196, 60, 255, 1) 54%,
+      rgba(65, 105, 255, 1) 100%
+    );
+  }
 }
-
 
 .efect-medialuna {
   position: relative;
   overflow: hidden;
   &::before {
-    content: '';
+    content: "";
     position: absolute;
     top: 0rem;
     left: 0rem;
@@ -345,17 +399,16 @@ spline-viewer {
     height: 0%;
     background-color: var(--color-electric-blue);
     border-radius: 0.75rem;
-    transition: all .3s;
+    transition: all 0.3s;
     z-index: -1;
   }
 
-  &:hover{
-    &::before{
+  &:hover {
+    &::before {
       height: 100%;
     }
   }
 }
-
 
 @view-transition {
   navigation: auto;
@@ -379,23 +432,16 @@ main {
   view-transition-name: main;
 }
 
-
 @keyframes page-exit {
   from {
     opacity: 1;
-    transform:
-      perspective(1200px)
-      rotateY(0deg)
-      translateX(0);
+    transform: perspective(1200px) rotateY(0deg) translateX(0);
     transform-origin: right center;
   }
 
   to {
     opacity: 0.9;
-    transform:
-      perspective(1200px)
-      rotateY(-90deg)
-      translateX(-10%);
+    transform: perspective(1200px) rotateY(-90deg) translateX(-10%);
     transform-origin: right center;
   }
 }
@@ -403,20 +449,13 @@ main {
 @keyframes page-enter {
   from {
     opacity: 0.9;
-    transform:
-      perspective(1200px)
-      rotateY(90deg)
-      translateX(10%);
+    transform: perspective(1200px) rotateY(90deg) translateX(10%);
     transform-origin: left center;
   }
 
   to {
     opacity: 1;
-    transform:
-      perspective(1200px)
-      rotateY(0deg)
-      translateX(0);
+    transform: perspective(1200px) rotateY(0deg) translateX(0);
     transform-origin: left center;
   }
 }
-
