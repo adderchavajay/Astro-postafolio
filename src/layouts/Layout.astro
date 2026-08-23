@@ -1,5 +1,6 @@
 ---
 import "../style/global.css";
+import { ClientRouter } from "astro:transitions";
 ---
 
 <!doctype html>
@@ -13,6 +14,7 @@ import "../style/global.css";
 		<title>Postafolio</title>
 		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
 		<script type="module" src="https://cdn.spline.design/@splinetool/viewer@2.0.2/build/spline-viewer.js"></script>
+		<ClientRouter />
 	</head>
 	<body class="bg-deep-black-blue">
 		<slot />
