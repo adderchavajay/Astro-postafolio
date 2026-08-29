@@ -7,6 +7,7 @@ interface Props {
         skill2?: string
         skill3?: string
         image: string
+        link: string
     }
 }
 
@@ -14,9 +15,10 @@ const { proyect } = Astro.props
 ---
 
 
-<div class="br-gradient-box p-4 rounded-3xl">
-    <div>
-        <img src={proyect.image} alt="proyecto1" class="h-64 w-full object-fill">
+<div class="br-gradient-box p-4 rounded-3xl relative">
+    <a href={proyect.link} class="absolute top-0 left-0 inset-0" target="_blank"></a>
+    <div class="mb-2">
+        <img loading="lazy" src={proyect.image} alt="proyecto1" class="h-64 w-full object-fill rounded-3xl">
     </div>
     <div>
         <h3 class="font-semibold">{proyect.title}</h3>
