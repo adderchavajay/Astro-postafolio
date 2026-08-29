@@ -17,7 +17,7 @@
     font-size: 2.2vw;
   }
   @media screen and (max-width: 567px) {
-    font-size: 2.8vw;
+    font-size: 3vw;
   }
 }
 
@@ -53,6 +53,9 @@
     @apply text-white;
   }
 
+  p {
+    @apply text-[1.2rem] lg:text-[1rem];
+  }
   section {
     @apply pt-12 pb-12;
 
@@ -363,6 +366,12 @@ spline-viewer {
   /* transform: translateY(-7rem); */
   a {
     display: none !important;
+  }
+  @media screen and (max-width: 980px) {
+    transform: translateX(-7rem) translateY(-7rem);
+  }
+  @media screen and (max-width: 980px) {
+    transform: translateX(-4rem) translateY(-7rem);
   }
 }
 
