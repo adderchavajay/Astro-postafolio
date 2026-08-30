@@ -1,4 +1,7 @@
 ---
+let claseX: string = "";
+let menu: boolean;
+
 ---
 
 <header class="w-full sticky top-4 z-10 my-4">
@@ -8,14 +11,37 @@
       <span class="font-semibold">DevFull<span class="text-translucent-purple">Stack</span></span>
     </div>
 
-    <div>
-        <ul class="flex gap-4">
-            <li> <a href="/" class="hover:text-bright-cyan line"> Inicio </a></li>
-            <li> <a href="/#aboutUs" class="hover:text-bright-cyan line"> Sobre mí </a> </li>
-            <li> <a href="/#abilities" class="hover:text-bright-cyan line"> Habilidades </a> </li>
-            <li> <a href="/#proyects" class="hover:text-bright-cyan line"> Proyectos </a> </li>
-            <li> <a href="/contact" class="hover:text-bright-cyan line"> Contacto </a> </li>
+    <div class="hidden  lg:flex containList" id="list">
+        <ul class="flex lg:gap-4 list_menu gap-5">
+            <li> <a href="/" class="hover:text-bright-cyan line text-xl"> Inicio </a></li>
+            <li> <a href="/#aboutUs" class="hover:text-bright-cyan line text-xl"> Sobre mí </a> </li>
+            <li> <a href="/#abilities" class="hover:text-bright-cyan line text-xl"> Habilidades </a> </li>
+            <li> <a href="/#proyects" class="hover:text-bright-cyan line text-xl"> Proyectos </a> </li>
+            <li> <a href="/contact" class="hover:text-bright-cyan line text-xl"> Contacto </a> </li>
         </ul>
+    </div>
+    <div class=" menu lg:hidden" id="menu" >
+      <div class="hamburger"></div>
     </div>
   </nav>
 </header>
+
+<script>
+  function initMenu() {
+    const menu = document.getElementById("menu");
+    const list = document.getElementById("list");
+
+    if (!menu || !list) return;
+
+    menu.onclick = () => {
+      menu.classList.toggle("x");
+      list.classList.toggle("hidden");
+    };
+  }
+
+  document.addEventListener("astro:page-load", initMenu);
+
+  initMenu();
+</script>
+
+
