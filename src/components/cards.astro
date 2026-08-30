@@ -20,9 +20,9 @@ const { proyect } = Astro.props
     <div class="mb-2">
         <img loading="lazy" src={proyect.image} alt="proyecto1" class="h-64 w-full object-fill rounded-3xl">
     </div>
-    <div>
-        <h3 class="font-semibold">{proyect.title}</h3>
-        <p class="text-[0.8rem] text-grayish-lavender">{proyect.paragraph}</p>
+    <div class="mt-2">
+        <h3 class="font-semibold mb-1 text-2xl">{proyect.title}</h3>
+        <p class="text-base lg:text-[0.8rem] text-grayish-lavender">{proyect.paragraph}</p>
         <div class="flex gap-2.5 mt-3">
             <span class="bg-gradient2 border border-luminous-blue/60 rounded-full py-0.5 px-4 text-[0.8rem] font-semibold">{proyect.skill1}</span>
             <span class="bg-gradient2 border border-luminous-blue/60 rounded-full py-0.5 px-4 text-[0.8rem] font-semibold">{proyect.skill2}</span>

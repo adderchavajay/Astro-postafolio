@@ -1,11 +1,15 @@
+
 ---
 let claseX: string = "";
 let menu: boolean;
 ---
 
 <header class="w-full sticky top-4 z-10 my-4">
-  <nav class="flex justify-between items-center w-[90%] mx-auto py-4 px-5 border-gradient1 border rounded-2xl">
+  <nav
+    class="flex justify-between items-center w-[90%] mx-auto py-4 px-5 border-gradient1 border rounded-2xl"
+  >
 
+    <!-- LOGO -->
     <div class="img flex gap-2">
       <img
         src="/images/dev.svg"
@@ -18,46 +22,104 @@ let menu: boolean;
       </span>
     </div>
 
-    <div class="hidden lg:flex containList" id="list">
-      <ul class="flex lg:gap-4 list_menu gap-5">
+
+    <!-- MENU -->
+<div
+  id="list"
+  class="
+    fixed
+    top-24
+    right-6
+    z-40
+    rounded-2xl
+
+    bg-navy-blue
+    border-electric-blue
+    lg:border-0
+
+    w-[90%]
+    h-screen
+    border
+    
+    flex
+    items-center
+    justify-center
+
+    translate-x-[calc(100%+1.5rem)]
+    transition-transform
+    duration-500
+    ease-in-out
+
+    lg:static
+    lg:z-auto
+    lg:w-auto
+    lg:h-auto
+    lg:flex
+    lg:translate-x-0
+    lg:bg-transparent
+  "
+>
+
+      <ul class="flex flex-col items-center gap-8 lg:flex-row lg:gap-4">
+
         <li>
-          <a href="/" class="hover:text-bright-cyan line text-xl">
+          <a
+            href="/"
+            class="hover:text-bright-cyan line text-xl"
+          >
             Inicio
           </a>
         </li>
 
         <li>
-          <a href="/#aboutUs" class="hover:text-bright-cyan line text-xl">
+          <a
+            href="/#aboutUs"
+            class="hover:text-bright-cyan line text-xl"
+          >
             Sobre mí
           </a>
         </li>
 
         <li>
-          <a href="/#abilities" class="hover:text-bright-cyan line text-xl">
+          <a
+            href="/#abilities"
+            class="hover:text-bright-cyan line text-xl"
+          >
             Habilidades
           </a>
         </li>
 
         <li>
-          <a href="/#proyects" class="hover:text-bright-cyan line text-xl">
+          <a
+            href="/#proyects"
+            class="hover:text-bright-cyan line text-xl"
+          >
             Proyectos
           </a>
         </li>
 
         <li>
-          <a href="/contact" class="hover:text-bright-cyan line text-xl">
+          <a
+            href="/contact"
+            class="hover:text-bright-cyan line text-xl"
+          >
             Contacto
           </a>
         </li>
+
       </ul>
     </div>
 
-    <div class="menu lg:hidden" id="menu">
+    <div
+      id="menu"
+      class="menu lg:hidden relative z-50 cursor-pointer"
+    >
       <div class="hamburger"></div>
     </div>
 
   </nav>
 </header>
+
 
 <script>
   function initMenu() {
@@ -70,23 +132,35 @@ let menu: boolean;
     menu.dataset.initialized = "true";
 
 
+    // ABRIR / CERRAR
     menu.addEventListener("click", () => {
-      menu.classList.toggle("x");
-      list.classList.toggle("hidden");
-    });
+  menu.classList.toggle("x");
 
+  list.classList.toggle("translate-x-[calc(100%+1.5rem)]");
+  list.classList.toggle("translate-x-0");
+});
+
+
+    // CERRAR AL SELECCIONAR UNA OPCIÓN
     const links = list.querySelectorAll("a");
 
     links.forEach((link) => {
+
       link.addEventListener("click", () => {
+
         menu.classList.remove("x");
-        list.classList.add("hidden");
+
+        list.classList.remove("translate-x-0");
+        list.classList.add("translate-x-full");
+
       });
+
     });
+
   }
+
 
   document.addEventListener("astro:page-load", initMenu);
 
   initMenu();
 </script>
-

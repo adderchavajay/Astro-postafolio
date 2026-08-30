@@ -66,6 +66,7 @@
 
   nav {
     @apply relative;
+
     .containList {
       @apply w-full lg:w-auto  flex justify-center items-center h-[89vh] absolute lg:relative bg-navy-blue lg:bg-transparent!  border lg:border-0 rounded-3xl border-electric-blue lg:h-auto top-20 lg:top-0 left-0;
       .list_menu {
@@ -76,6 +77,7 @@
 }
 
 /* -------------------- */
+
 @property --angle {
   syntax: "<angle>";
   initial-value: 0deg;
@@ -543,6 +545,7 @@ main {
 }
 
 .x {
+  z-index: 99;
   .hamburger {
     transform: rotate(45deg);
   }
