@@ -1,28 +1,61 @@
 ---
 let claseX: string = "";
 let menu: boolean;
-
 ---
 
 <header class="w-full sticky top-4 z-10 my-4">
-  <nav class="flex justify-between items-center w-[90%] mx-auto py-4 px-5  border-gradient1 border rounded-2xl ">
+  <nav class="flex justify-between items-center w-[90%] mx-auto py-4 px-5 border-gradient1 border rounded-2xl">
+
     <div class="img flex gap-2">
-      <img src="/images/dev.svg" alt="Logo" class="w-10 h-full object-contain">
-      <span class="font-semibold">DevFull<span class="text-translucent-purple">Stack</span></span>
+      <img
+        src="/images/dev.svg"
+        alt="Logo"
+        class="w-10 h-full object-contain"
+      >
+
+      <span class="font-semibold">
+        DevFull<span class="text-translucent-purple">Stack</span>
+      </span>
     </div>
 
-    <div class="hidden  lg:flex containList" id="list">
-        <ul class="flex lg:gap-4 list_menu gap-5">
-            <li> <a href="/" class="hover:text-bright-cyan line text-xl"> Inicio </a></li>
-            <li> <a href="/#aboutUs" class="hover:text-bright-cyan line text-xl"> Sobre mí </a> </li>
-            <li> <a href="/#abilities" class="hover:text-bright-cyan line text-xl"> Habilidades </a> </li>
-            <li> <a href="/#proyects" class="hover:text-bright-cyan line text-xl"> Proyectos </a> </li>
-            <li> <a href="/contact" class="hover:text-bright-cyan line text-xl"> Contacto </a> </li>
-        </ul>
+    <div class="hidden lg:flex containList" id="list">
+      <ul class="flex lg:gap-4 list_menu gap-5">
+        <li>
+          <a href="/" class="hover:text-bright-cyan line text-xl">
+            Inicio
+          </a>
+        </li>
+
+        <li>
+          <a href="/#aboutUs" class="hover:text-bright-cyan line text-xl">
+            Sobre mí
+          </a>
+        </li>
+
+        <li>
+          <a href="/#abilities" class="hover:text-bright-cyan line text-xl">
+            Habilidades
+          </a>
+        </li>
+
+        <li>
+          <a href="/#proyects" class="hover:text-bright-cyan line text-xl">
+            Proyectos
+          </a>
+        </li>
+
+        <li>
+          <a href="/contact" class="hover:text-bright-cyan line text-xl">
+            Contacto
+          </a>
+        </li>
+      </ul>
     </div>
-    <div class=" menu lg:hidden" id="menu" >
+
+    <div class="menu lg:hidden" id="menu">
       <div class="hamburger"></div>
     </div>
+
   </nav>
 </header>
 
@@ -33,15 +66,27 @@ let menu: boolean;
 
     if (!menu || !list) return;
 
-    menu.onclick = () => {
+    if (menu.dataset.initialized === "true") return;
+    menu.dataset.initialized = "true";
+
+
+    menu.addEventListener("click", () => {
       menu.classList.toggle("x");
       list.classList.toggle("hidden");
-    };
+    });
+
+    const links = list.querySelectorAll("a");
+
+    links.forEach((link) => {
+      link.addEventListener("click", () => {
+        menu.classList.remove("x");
+        list.classList.add("hidden");
+      });
+    });
   }
 
   document.addEventListener("astro:page-load", initMenu);
 
   initMenu();
 </script>
-
 

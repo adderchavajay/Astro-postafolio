@@ -383,6 +383,9 @@ spline-viewer {
   @media screen and (max-width: 980px) {
     transform: translateX(-4rem) translateY(-7rem);
   }
+  @media screen and (max-width: 580px) {
+    transform: translateX(-4rem) translateY(-10rem);
+  }
 }
 
 .underlineCustom2 {
