@@ -1,8 +1,191 @@
 <div class="row">
-    <form class="flex flex-col gap-4 max-w-[40rem] mx-auto" action="https://formspree.io/f/mqpzowba" method="POST">
-        <input name="name" type="text" placeholder="nombre" class="placeholder:text-white focus:outline-0 rounded-full text-white border border-white py-4 px-8 w-full">
-        <input name="email" type="email" placeholder="correo" class="placeholder:text-white focus:outline-0 text-white border rounded-full border-white py-4 px-8 w-full">
-        <textarea name="message" placeholder="envia un mensaje" class="h-72 placeholder:text-white focus:outline-0 text-white border rounded-3xl border-white py-4 px-8 w-full"></textarea>
-        <button type="submit" class=" flex items-center justify-center gap-1 py-5 px-12 border rounded-3xl backgroundGradient font-semibold text-white">Send</button>
-    </form>
+
+  <form
+    id="contactForm"
+    class="flex flex-col gap-4 max-w-[40rem] mx-auto"
+    action="https://formspree.io/f/mqpzowba"
+    method="POST"
+  >
+
+    <input
+    id="name"
+    name="name"
+    type="text"
+    placeholder="Nombre"
+    autocomplete="name"
+    maxlength="80"
+    class="bg-transparent placeholder:text-white focus:bg-transparent focus:outline-0 text-white border border-white rounded-full py-4 px-8 w-full"
+    />
+
+    <input
+    id="email"
+    name="email"
+    type="email"
+    placeholder="Correo"
+    autocomplete="email"
+    maxlength="120"
+    class="bg-transparent placeholder:text-white focus:bg-transparent focus:outline-0 text-white border border-white rounded-full py-4 px-8 w-full"
+    />
+
+    <textarea
+    id="message"
+    name="message"
+    placeholder="Envía un mensaje"
+    maxlength="1000"
+    class="bg-transparent h-72 placeholder:text-white focus:bg-transparent focus:outline-0 text-white border border-white rounded-3xl py-4 px-8 w-full"
+    ></textarea>
+
+    <input
+      type="text"
+      name="_gotcha"
+      tabindex="-1"
+      autocomplete="off"
+      class="hidden"
+    >
+
+    <p
+      id="formError"
+      class="hidden text-[#c43cff] text-sm px-4"
+    ></p>
+
+    <button
+      id="submitButton"
+      type="submit"
+      class="flex items-center justify-center gap-1 py-5 px-12 border rounded-3xl backgroundGradient font-semibold text-white"
+    >
+      Send
+    </button>
+
+  </form>
+
 </div>
+
+
+<script>
+  function initContactForm() {
+
+    const form = document.getElementById("contactForm");
+    const name = document.getElementById("name");
+    const email = document.getElementById("email");
+    const message = document.getElementById("message");
+    const gotcha = form?.querySelector('input[name="_gotcha"]');
+    const error = document.getElementById("formError");
+    const button = document.getElementById("submitButton");
+
+    if (
+      !form ||
+      !name ||
+      !email ||
+      !message ||
+      !error ||
+      !button
+    ) {
+      return;
+    }
+
+    if (form.dataset.initialized === "true") return;
+
+    form.dataset.initialized = "true";
+
+    const emailRegex =
+      /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+$/;
+
+    email.addEventListener("input", () => {
+
+      const emailValue = email.value.trim();
+
+      if (
+        emailValue !== "" &&
+        !emailRegex.test(emailValue)
+      ) {
+
+        email.classList.remove("border-white");
+        email.classList.add("border-[#c43cff]");
+
+      } else {
+
+        email.classList.remove("border-[#c43cff]");
+        email.classList.add("border-white");
+
+      }
+
+    });
+
+
+    form.addEventListener("submit", (event) => {
+
+      event.preventDefault();
+
+      error.classList.add("hidden");
+
+
+      if (gotcha && gotcha.value.trim() !== "") {
+        return;
+      }
+
+
+      const nameValue = name.value.trim();
+      const emailValue = email.value.trim();
+      const messageValue = message.value.trim();
+
+      if (nameValue.length < 2) {
+
+        showError("Ingresa un nombre válido.");
+
+        name.focus();
+
+        return;
+      }
+
+      if (!emailRegex.test(emailValue)) {
+
+        email.classList.remove("border-white");
+        email.classList.add("border-[#c43cff]");
+
+        showError("Ingresa un correo electrónico válido.");
+
+        email.focus();
+
+        return;
+      }
+
+      email.classList.remove("border-[#c43cff]");
+      email.classList.add("border-white");
+
+      if (messageValue.length < 10) {
+
+        showError(
+          "El mensaje debe tener al menos 10 caracteres."
+        );
+
+        message.focus();
+
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = "Enviando...";
+
+      form.submit();
+
+    });
+
+
+    function showError(messageText) {
+      error.textContent = messageText;
+
+      error.classList.remove("hidden");
+
+    }
+
+  }
+
+
+  document.addEventListener(
+    "astro:page-load",
+    initContactForm
+  );
+
+  initContactForm();
+</script>
+
