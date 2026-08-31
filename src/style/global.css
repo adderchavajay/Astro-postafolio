@@ -78,6 +78,10 @@
 
 /* -------------------- */
 
+#nl-badge-frame {
+  display: none !important;
+}
+
 @property --angle {
   syntax: "<angle>";
   initial-value: 0deg;
