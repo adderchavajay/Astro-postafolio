@@ -1,29 +1,19 @@
-
----
-let claseX: string = "";
-let menu: boolean;
----
-
 <header class="w-full sticky top-4 z-10 my-4">
   <nav
     class="flex justify-between items-center w-[90%] mx-auto py-4 px-5 border-gradient1 border rounded-2xl"
-  >
-
-    <!-- LOGO -->
-    <div class="img flex gap-2">
-      <img
-        src="/images/dev.svg"
-        alt="Logo"
-        class="w-10 h-full object-contain"
-      >
-
-      <span class="font-semibold">
-        DevFull<span class="text-translucent-purple">Stack</span>
-      </span>
+  > 
+    <div >
+      <a href="/" class="img flex gap-2">
+        <img
+          src="/images/dev.svg"
+          alt="Logo"
+          class="w-10 h-full object-contain"
+        >
+        <span class="font-semibold">
+          DevFull<span class="text-translucent-purple">Stack</span>
+        </span>
+      </a>
     </div>
-
-
-    <!-- MENU -->
 <div
   id="list"
   class="
@@ -59,7 +49,6 @@ let menu: boolean;
     lg:bg-transparent
   "
 >
-
       <ul class="flex flex-col items-center gap-8 lg:flex-row lg:gap-4">
 
         <li>
@@ -120,7 +109,6 @@ let menu: boolean;
   </nav>
 </header>
 
-
 <script>
   function initMenu() {
     const menu = document.getElementById("menu");
@@ -130,18 +118,14 @@ let menu: boolean;
 
     if (menu.dataset.initialized === "true") return;
     menu.dataset.initialized = "true";
-
-
-    // ABRIR / CERRAR
+    
     menu.addEventListener("click", () => {
-  menu.classList.toggle("x");
+    menu.classList.toggle("x");
 
-  list.classList.toggle("translate-x-[calc(100%+1.5rem)]");
-  list.classList.toggle("translate-x-0");
+    list.classList.toggle("translate-x-[calc(100%+1.5rem)]");
+    list.classList.toggle("translate-x-0");
 });
 
-
-    // CERRAR AL SELECCIONAR UNA OPCIÓN
     const links = list.querySelectorAll("a");
 
     links.forEach((link) => {
@@ -158,7 +142,6 @@ let menu: boolean;
     });
 
   }
-
 
   document.addEventListener("astro:page-load", initMenu);
 
