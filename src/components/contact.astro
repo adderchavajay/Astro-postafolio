@@ -1,3 +1,11 @@
+<style>
+  .no-copiar {
+    -webkit-user-select: none; /* Safari */
+    -ms-user-select: none; /* IE 10 y 11 */
+    user-select: none; /* Estándar */
+  }
+</style>
+
 <section class="bg-[url('/images/fondo.png')] bg-no-repeat bg-cover bg-bottom py-10">
     
     <div class="row  flex-col py-10 px-5 rounded-2xl bg-white/5  flex justify-center items-center gap-4">
@@ -15,5 +23,23 @@
             </a>
             <a href="https://github.com/adderchavajay" target="_blank"><i class="fa-brands fa-github text-4xl"></i></a>
         </div>
+        <div>
+            <span class="no-copiar" id="texto-seguro">adderchavajay7@gmail.com</span>
+        </div>
     </div>
 </section>
+
+<script>
+  const elemento = document.getElementById('texto-seguro');
+
+
+  elemento.addEventListener('contextmenu', function(e) {
+    e.preventDefault();
+  });
+
+  elemento.addEventListener('keydown', function(e) {
+    if (e.ctrlKey && (e.key === 'c' || e.key === 'x' || e.key === 'a')) {
+      e.preventDefault();
+    }
+  });
+</script>
