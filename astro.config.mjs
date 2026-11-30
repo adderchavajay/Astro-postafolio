@@ -7,4 +7,6 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
+  site: 'https://adderchavajay.github.io',
+  base: 'Astro-postafolio',
 });
