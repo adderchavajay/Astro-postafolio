@@ -8,5 +8,5 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
   site: 'https://adderchavajay.github.io',
-  base: 'Astro-postafolio',
+  base: '/portfolio-astro/',
 });
