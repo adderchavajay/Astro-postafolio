@@ -1,39 +1,53 @@
 ---
 interface Props {
     proyect: {
-        title: string
-        paragraph: string
-        skill1?: string
-        skill2?: string
-        skill3?: string
-        image: string
-        link: string
-    }
+        title: string;
+        paragraph: string;
+        skill1?: string;
+        skill2?: string;
+        skill3?: string;
+        image: string;
+        link: string;
+    };
 }
 
-const { proyect } = Astro.props
+const { proyect } = Astro.props;
+
+const imageUrl = `${import.meta.env.BASE_URL}${proyect.image.replace(/^\/+/, '')}`;
+
+console.log("Imagen:", imageUrl);
 ---
 
-<style>
-    .scaleCustom{
-        &:hover{
-            transform: scale(1.01);
-        }
-    }
-</style>
-
 <div class="br-gradient-box p-4 rounded-3xl relative scaleCustom transition-all mt-1">
-    <a href={proyect.link} class="absolute top-0 left-0 inset-0" target="_blank"></a>
+    <a
+        href={proyect.link}
+        class="absolute top-0 left-0 inset-0"
+        target="_blank"
+        rel="noopener noreferrer"
+    ></a>
+
     <div class="mb-2">
-        <img loading="lazy" src={proyect.image} alt="proyecto1" class="h-64 w-full object-fill rounded-3xl">
+        <img
+            loading="lazy"
+            src={imageUrl}
+            alt={proyect.title}
+            class="h-64 w-full object-cover rounded-3xl"
+        />
     </div>
+
     <div class="mt-2">
         <h3 class="font-semibold mb-1 text-2xl">{proyect.title}</h3>
-        <p class="text-base lg:text-[0.8rem] text-grayish-lavender">{proyect.paragraph}</p>
+
+        <p class="text-base lg:text-[0.8rem] text-grayish-lavender">
+            {proyect.paragraph}
+        </p>
+
         <div class="flex gap-2.5 mt-3">
-            <span class="bg-gradient2 border border-luminous-blue/60 rounded-full py-0.5 px-4 text-[0.8rem] font-semibold">{proyect.skill1}</span>
-            <span class="bg-gradient2 border border-luminous-blue/60 rounded-full py-0.5 px-4 text-[0.8rem] font-semibold">{proyect.skill2}</span>
-            <span class="bg-gradient2 border border-luminous-blue/60 rounded-full py-0.5 px-4 text-[0.8rem] font-semibold">{proyect.skill3}</span>
+            {proyect.skill1 && <span class="bg-gradient2 border border-luminous-blue/60 rounded-full py-0.5 px-4 text-[0.8rem] font-semibold">{proyect.skill1}</span>}
+
+            {proyect.skill2 && <span class="bg-gradient2 border border-luminous-blue/60 rounded-full py-0.5 px-4 text-[0.8rem] font-semibold">{proyect.skill2}</span>}
+
+            {proyect.skill3 && <span class="bg-gradient2 border border-luminous-blue/60 rounded-full py-0.5 px-4 text-[0.8rem] font-semibold">{proyect.skill3}</span>}
         </div>
     </div>
 </div>
